@@ -38,6 +38,7 @@ cargo test --workspace
 | `crates/moonporter-shared` | Types shared by every crate |
 | `crates/moonporter-import` | The disc importer |
 | `crates/moonporter` | The runtime |
+| `spikes/disc-survey` | Throwaway research tool that maps the files on your disc |
 
 ## Acknowledgements
 
