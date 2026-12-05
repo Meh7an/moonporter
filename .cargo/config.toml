@@ -1,0 +1,5 @@
+# rust-lld ships with the toolchain and links much faster than MSVC link.exe, which matters
+# once wgpu and SDL3 are in the dependency graph. It still uses the MSVC and Windows SDK
+# import libraries, so the MSVC build tools stay required.
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld.exe"

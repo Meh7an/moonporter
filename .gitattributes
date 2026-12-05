@@ -1,0 +1,3 @@
+# LF in every checkout, so rustfmt's newline_style = "Unix" holds on Windows runners
+# where core.autocrlf is true.
+* text=auto eol=lf

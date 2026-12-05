@@ -1,0 +1,11 @@
+[package]
+name = "moonporter-import"
+description = "Cooks the user's own disc dump into game.pak for MoonPorter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1.0.105"

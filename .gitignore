@@ -1,0 +1,11 @@
+/target/
+
+# The user's own disc dump and everything cooked from it. Never commit game content.
+/rom/
+*.rvz
+*.iso
+*.wbfs
+*.wia
+*.ciso
+*.gcz
+*.pak
