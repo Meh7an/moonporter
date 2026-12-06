@@ -6,6 +6,7 @@ members = [
     "crates/moonporter-shared",
     "spikes/archive-survey",
     "spikes/disc-survey",
+    "spikes/song-map",
 ]
 
 [workspace.package]

@@ -1,0 +1,12 @@
+[package]
+name = "song-map"
+description = "Throwaway spike that maps one song's content on the user's own disc dump"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1.0.105"
+archive-survey = { version = "0.1.0", path = "../archive-survey" }

@@ -3,15 +3,6 @@
 //! Writes its findings into an output folder. They describe copyrighted game data, so the
 //! folder is the private `plan/research/` and nothing it writes is ever committed.
 
-mod archive;
-mod classify;
-mod disc;
-mod dwarf;
-mod format;
-mod hexdump;
-mod report;
-mod walk;
-
 use std::{
     env,
     fs::File,
@@ -20,11 +11,12 @@ use std::{
 };
 
 use anyhow::{Context, Result, bail};
-
-use crate::{
+use archive_survey::{
     archive::{Index, read_at, read_index},
     disc::DataPartition,
+    dwarf, format,
     hexdump::{hexdump, printable},
+    report,
     walk::{ARCHIVES, walk_disc},
 };
 

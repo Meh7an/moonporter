@@ -28,7 +28,7 @@ const MAIN_ARCHIVE: &str = "MJ.bf";
 /// Bytes kept from the start of each entry's data for the report.
 pub const HEAD_LEN: usize = 16;
 /// Length of one key reference: the key, then two words whose meaning is open.
-const REFERENCE_LEN: usize = 12;
+pub const REFERENCE_LEN: usize = 12;
 const CHUNK_LEN: usize = 1024 * 1024;
 const MAX_DIR_DEPTH: usize = 64;
 
@@ -242,7 +242,12 @@ fn read_data_section(file: &mut (impl Read + Seek), report: &mut EntryReport) ->
 }
 
 /// Unpacks an LZO1X data section to exactly the length the entry header gives.
-fn unpack(header: &EntryHeader, packed: &[u8]) -> Result<Vec<u8>, String> {
+///
+/// # Errors
+///
+/// Fails, with the reason as text, when a block header or LZO1X stream is malformed or the
+/// output length differs from the entry header's.
+pub fn unpack(header: &EntryHeader, packed: &[u8]) -> Result<Vec<u8>, String> {
     let mut out = vec![0_u8; header.unpacked_len as usize];
     let written = if header.kind == EntryKind::Binarized {
         let blocks = BlockHeader::parse(packed).map_err(|error| error.to_string())?;
