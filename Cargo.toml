@@ -7,6 +7,7 @@ members = [
     "spikes/archive-survey",
     "spikes/av-player",
     "spikes/disc-survey",
+    "spikes/phone-link",
     "spikes/song-map",
 ]
 

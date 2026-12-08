@@ -1,0 +1,12 @@
+[package]
+name = "phone-link"
+description = "Throwaway spike that receives a phone's motion stream over UDP and measures the link"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1.0.105"
+thiserror = "2.0.21"

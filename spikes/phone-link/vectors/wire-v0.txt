@@ -1,0 +1,33 @@
+# Test vectors for wire format v0 of the MoonPorter phone link.
+#
+# Read by the Rust tests (spikes/phone-link/src/wire.rs) and the Kotlin tests
+# (android/app/src/test/.../wire/WireTest.kt). Each side holds the expected packet of every "ok"
+# name in code, so the fields are not repeated here. Fields are separated by "|"; hex digits may
+# contain spaces. All integers and floats are little-endian.
+#
+#   ok  | <name> | <hex>
+#   err | <error> | <name> | <hex>
+#
+# Header: "MP" 4d50 | version 00 | kind | session u32 | seq u32.
+
+ok | hello            | 4d50 00 01 00000000 01000000 40e20100 04 54657374
+ok | welcome_accepted | 4d50 00 02 d4c3b2a1 07000000 01
+ok | welcome_rejected | 4d50 00 02 00000000 00000000 00
+ok | samples          | 4d50 00 03 d4c3b2a1 03020100 00ca9a3b00000000 02 00 c0878b3b00000000 00000000 00000000 00001841 01 e028933b00000000 0000c03f 000000c0 0000803e
+ok | samples_empty    | 4d50 00 03 01000000 00000000 0000000000000000 00
+ok | ping             | 4d50 00 04 d4c3b2a1 08000000 05000000 0094357700000000
+ok | pong             | 4d50 00 05 d4c3b2a1 09000000 05000000 0094357700000000 00f2052a01000000
+ok | bye              | 4d50 00 06 d4c3b2a1 0a000000
+
+err | truncated      | header_only     | 4d50 00 01
+err | truncated      | ping_body_short | 4d50 00 04 d4c3b2a1 08000000 05000000
+err | truncated      | samples_no_data | 4d50 00 03 01000000 00000000 0000000000000000 01
+err | bad_magic      | wrong_magic     | 4d51 00 04 d4c3b2a1 08000000 05000000 0094357700000000
+err | bad_version    | version_one     | 4d50 01 04 d4c3b2a1 08000000 05000000 0094357700000000
+err | unknown_kind   | kind_seven      | 4d50 00 07 d4c3b2a1 0a000000
+err | trailing_bytes | bye_plus_byte   | 4d50 00 06 d4c3b2a1 0a000000 ff
+err | bad_count      | count_51        | 4d50 00 03 01000000 00000000 0000000000000000 33
+err | bad_sensor     | sensor_2        | 4d50 00 03 01000000 00000000 0000000000000000 01 02 0000000000000000 000000000000000000000000
+err | bad_name       | name_len_33     | 4d50 00 01 00000000 01000000 40e20100 21
+err | bad_name       | name_not_utf8   | 4d50 00 01 00000000 01000000 40e20100 01 ff
+err | bad_flag       | welcome_flag_2  | 4d50 00 02 d4c3b2a1 07000000 02
